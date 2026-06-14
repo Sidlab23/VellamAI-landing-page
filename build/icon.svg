@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Flat, on-brand app icon: crimson tile + white terminal prompt ">_" + amber live dot. No gradients. -->
+  <rect x="0" y="0" width="1024" height="1024" rx="184" ry="184" fill="#b91c1c"/>
+  <!-- chevron ">" -->
+  <path d="M 336 392 L 532 540 L 336 688"
+        fill="none" stroke="#ffffff" stroke-width="76"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- prompt underscore "_" -->
+  <rect x="556" y="624" width="236" height="66" rx="33" ry="33" fill="#ffffff"/>
+  <!-- amber "live" dot -->
+  <circle cx="806" cy="262" r="46" fill="#b45309"/>
+</svg>

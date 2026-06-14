@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { Poppins, IBM_Plex_Mono, Libre_Baskerville } from "next/font/google";
+import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const libreBaskerville = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-libre-baskerville",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "FlowWiseAI — Your AI agent that actually uses the web",
+  description:
+    "FlowWiseAI is an autonomous AI agent that drives a real web browser on your behalf. Give it a goal in plain English; it reasons step-by-step, navigates, clicks, types, and extracts data — pausing for your approval before anything sensitive.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${poppins.variable} ${ibmPlexMono.variable} ${libreBaskerville.variable} font-sans`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}

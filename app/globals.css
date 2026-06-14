@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the sticky nav doesn't cover headings */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg text-text-secondary font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: #b91c1c;
+    color: #ffffff;
+  }
+
+  /* Consistent, visible keyboard focus — crimson ring, no glow gradient */
+  :focus-visible {
+    outline: 2px solid #ef4444;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+}
+
+@layer utilities {
+  /* Thin dark scrollbar for the mock terminal */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #44403c #1c1917;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #1c1917;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #44403c;
+    border-radius: 0.375rem;
+  }
+}
+
+/* Respect users who prefer reduced motion: disable all non-essential motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
