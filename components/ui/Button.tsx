@@ -37,13 +37,28 @@ export function Button({
   withArrow = false,
   className = "",
 }: ButtonProps) {
-  return (
-    <Link
-      href={href}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-    >
+  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+  const content = (
+    <>
       {children}
       {withArrow && <Icon name="arrowRight" className="h-4 w-4" />}
+    </>
+  );
+
+  // External links (e.g. the .exe download) use a plain anchor; in-page
+  // anchors (#features, …) use next/link for smooth client navigation.
+  const isExternal = /^https?:\/\//.test(href);
+  if (isExternal) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes}>
+      {content}
     </Link>
   );
 }

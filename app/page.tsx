@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { LiveDemo } from "@/components/LiveDemo";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
+import { Architecture } from "@/components/Architecture";
 import { UseCases } from "@/components/UseCases";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
@@ -16,6 +17,7 @@ export default function Home() {
         <LiveDemo />
         <Features />
         <HowItWorks />
+        <Architecture />
         <UseCases />
         <FinalCTA />
       </main>

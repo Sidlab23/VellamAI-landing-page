@@ -55,10 +55,15 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
         },
+        flow: {
+          to: { strokeDashoffset: "-260" },
+        },
       },
       animation: {
         blink: "blink 1s step-end infinite",
         pulseDot: "pulseDot 1.4s ease-in-out infinite",
+        flow: "flow 3.4s linear infinite",
+        "flow-fast": "flow 1.15s linear infinite",
       },
     },
   },

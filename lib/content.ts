@@ -1,6 +1,11 @@
 // Central content/data for the FlowWiseAI landing page.
 // Edit copy here; components map over these arrays.
 
+// TODO: replace with the real GitHub Releases asset URL once the desktop app
+// (D:\FlowWiseAI-Desktop) is pushed and its first Release is published.
+export const DOWNLOAD_URL =
+  "https://github.com/your-username/FlowWiseAI-Desktop/releases/latest/download/FlowWiseAI-Setup.exe";
+
 export const nav = {
   wordmark: "FlowWiseAI",
   links: [
@@ -8,7 +13,7 @@ export const nav = {
     { label: "How it works", href: "#how-it-works" },
     { label: "Use cases", href: "#use-cases" },
   ],
-  cta: { label: "Launch agent", href: "/agent" },
+  cta: { label: "Download", href: DOWNLOAD_URL },
 };
 
 export const hero = {
@@ -17,7 +22,7 @@ export const hero = {
   accentLine: "It doesn't just chat — it browses, clicks, and gets things done.",
   subheadline:
     "Give FlowWiseAI a goal in plain English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
-  primaryCta: { label: "Launch agent", href: "/agent" },
+  primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
   modelTags: ["Local via Ollama", "Cloud via Grok (xAI)"],
 };
@@ -150,7 +155,7 @@ export const finalCta = {
   heading: "Stop describing the web. Start using it.",
   subheading:
     "Point FlowWiseAI at a goal and watch it work — safely, transparently, and on your terms.",
-  primaryCta: { label: "Launch agent", href: "/agent" },
+  primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
 };
 
