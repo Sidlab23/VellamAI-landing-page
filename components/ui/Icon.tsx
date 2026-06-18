@@ -62,6 +62,13 @@ const paths: Record<AnyIcon, React.ReactNode> = {
       <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
     </>
   ),
+  lock: (
+    <>
+      <rect x="4.5" y="11" width="15" height="9" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      <path d="M12 15v2" />
+    </>
+  ),
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,

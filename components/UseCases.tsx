@@ -2,6 +2,7 @@ import { useCases } from "@/lib/content";
 import { Section, SectionHeader } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
 import { Icon } from "./ui/Icon";
+import { GlassPanel } from "./ui/GlassPanel";
 
 export function UseCases() {
   return (
@@ -14,21 +15,16 @@ export function UseCases() {
 
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {useCases.map((useCase, i) => (
-          <Reveal
-            key={useCase.title}
-            delay={i * 0.08}
-            as="div"
-            className="flex flex-col gap-4 rounded-md border border-border bg-surface p-6 shadow-soft transition-colors hover:border-text-muted/40"
-          >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-elevated text-accent-text">
-              <Icon name={useCase.icon} className="h-5 w-5" />
-            </span>
-            <h3 className="text-base font-semibold text-text-primary">
-              {useCase.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-text-tertiary">
-              {useCase.description}
-            </p>
+          <Reveal key={useCase.title} delay={i * 0.08} as="div" className="h-full">
+            <GlassPanel className="h-full">
+              <div className="flex h-full flex-col gap-4 p-6">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-black/10 bg-black/[0.05] text-accent dark:border-white/10 dark:bg-white/[0.06] dark:text-accent-text">
+                  <Icon name={useCase.icon} className="h-5 w-5" />
+                </span>
+                <h3 className="text-base font-semibold text-text-primary">{useCase.title}</h3>
+                <p className="text-sm leading-relaxed text-text-tertiary">{useCase.description}</p>
+              </div>
+            </GlassPanel>
           </Reveal>
         ))}
       </div>

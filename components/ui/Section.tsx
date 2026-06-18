@@ -9,7 +9,7 @@ interface SectionProps {
 // Consistent max-width container + vertical rhythm + anchor target.
 export function Section({ id, children, className = "" }: SectionProps) {
   return (
-    <section id={id} className={`scroll-mt-20 py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`py-16 sm:py-20 ${className}`}>
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">{children}</div>
     </section>
   );

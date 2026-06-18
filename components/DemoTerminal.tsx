@@ -72,7 +72,7 @@ export function DemoTerminal() {
   const isComplete = count >= terminalScript.length;
 
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-[#161311] shadow-soft-lg">
+    <div className="dark overflow-hidden rounded-md border border-border bg-[#161311] shadow-soft-lg">
       {/* Window chrome */}
       <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
         <div className="flex items-center gap-2">

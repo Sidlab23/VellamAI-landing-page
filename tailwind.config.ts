@@ -1,6 +1,11 @@
 import type { Config } from "tailwindcss";
 
+// Color tokens are CSS variables (RGB channels) so they can switch with the
+// light/dark theme while still supporting Tailwind's /alpha modifiers.
+const withVar = (v: string) => `rgb(var(${v}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -9,27 +14,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Surfaces (dark stone theme)
-        bg: "#1c1917",
-        surface: "#292524",
-        elevated: "#44403c",
-        border: "#44403c",
-        // Primary — crimson
+        bg: withVar("--c-bg"),
+        surface: withVar("--c-surface"),
+        elevated: withVar("--c-elevated"),
+        border: withVar("--c-border"),
         primary: {
-          DEFAULT: "#b91c1c",
-          hover: "#ef4444",
+          DEFAULT: withVar("--c-primary"),
+          hover: withVar("--c-primary-hover"),
         },
-        // Accent — amber/gold
         accent: {
-          DEFAULT: "#b45309",
-          text: "#fef3c7",
+          DEFAULT: withVar("--c-accent"),
+          text: withVar("--c-accent-text"),
         },
-        // Text scale
         text: {
-          primary: "#ffffff",
-          secondary: "#ededec",
-          tertiary: "#cfcdca",
-          muted: "#a7a4a0",
+          primary: withVar("--c-text-primary"),
+          secondary: withVar("--c-text-secondary"),
+          tertiary: withVar("--c-text-tertiary"),
+          muted: withVar("--c-text-muted"),
         },
       },
       fontFamily: {
@@ -38,11 +39,9 @@ const config: Config = {
         serif: ["var(--font-libre-baskerville)", "Georgia", "serif"],
       },
       borderRadius: {
-        // Tight, small radius as the project default
         md: "0.375rem",
       },
       boxShadow: {
-        // Soft, neutral drop shadows only — no colored glows / gradients
         soft: "0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.28)",
         "soft-lg": "0 4px 10px rgba(0, 0, 0, 0.4), 0 18px 40px rgba(0, 0, 0, 0.32)",
       },

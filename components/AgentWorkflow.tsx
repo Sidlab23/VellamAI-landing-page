@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { FallingPattern } from "./ui/FallingPattern";
 
 type NodeId =
   | "planner"
@@ -29,6 +30,8 @@ const AMBER = "#b45309";
 const AMBER_HI = "#f59e0b";
 const GOLD = "#fef3c7";
 const BOARD = "#15110d";
+// Multi-colour palette for the flowing pulses (one distinct colour per edge).
+const PULSE_COLORS = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#06b6d4", "#3b82f6", "#a855f7"];
 const HALF = 38; // regular node half-size
 const DIE = 62; // die half-size
 
@@ -89,8 +92,8 @@ const EDGES: Edge[] = [
     pads: [[570, 362], [570, 472]], end: [570, 472], dir: "down", vx: 570, vy: 417 },
   { from: "tools", to: "web", verb: "BROWSE", d: "M 608 510 L 784 510",
     pads: [[608, 510], [784, 510]], end: [784, 510], dir: "right", vx: 696, vy: 510 },
-  { from: "memory", to: "orchestrator", verb: "RECALL", d: "M 318 472 L 318 332 L 508 332",
-    pads: [[318, 472], [318, 332], [508, 332]], end: [508, 332], dir: "right", vx: 318, vy: 402 },
+  { from: "memory", to: "orchestrator", verb: "RECALL", d: "M 318 472 L 318 346 Q 318 332 332 332 L 508 332",
+    pads: [[318, 472], [508, 332]], end: [508, 332], dir: "right", vx: 318, vy: 402 },
 ];
 
 const byId = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<NodeId, FlowNode>;
@@ -190,7 +193,16 @@ export function AgentWorkflow() {
       </div>
 
       {/* RIGHT — the chip (dominant) */}
-      <div className="relative aspect-[1140/600] w-full flex-1 overflow-hidden rounded-md border border-border bg-[#15110d] shadow-soft-lg">
+      <div
+        className="relative aspect-[1140/600] w-full flex-1 overflow-hidden rounded-md border border-white/10 bg-[#0b0a12]"
+        style={{
+          boxShadow:
+            "0 8px 24px rgba(0,0,0,0.45), inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09), inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.7), inset 1px 1px 1px -0.5px rgba(255,255,255,0.5), inset -1px -1px 1px -0.5px rgba(255,255,255,0.5), inset 0 0 6px 6px rgba(255,255,255,0.08)",
+        }}
+      >
+        <div className="absolute inset-0">
+          <FallingPattern color="#22c55e" />
+        </div>
         <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 1140 600"
@@ -199,12 +211,26 @@ export function AgentWorkflow() {
         >
           <defs>
             <pattern id="fw-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M40 0H0V40" fill="none" stroke="rgba(180,83,9,0.07)" strokeWidth="1" />
+              <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
             </pattern>
+            {/* One gradient per pulse colour — fades the comet tail to transparent
+                (objectBoundingBox so it rotates/moves with the drop). */}
+            {PULSE_COLORS.map((c, gi) => (
+              <linearGradient key={gi} id={`fw-pulse-${gi}`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor={c} stopOpacity="0" />
+                <stop offset="0.45" stopColor={c} stopOpacity="0.45" />
+                <stop offset="1" stopColor={c} stopOpacity="1" />
+              </linearGradient>
+            ))}
+            {/* soft neon halo behind each drop for a silky, blur-smoothed trail */}
+            <filter id="fw-pulse-soft" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="1.4" />
+            </filter>
           </defs>
 
+          {/* faint tech grid over the fluid-particle backdrop */}
           <rect x="0" y="0" width="1140" height="600" fill="url(#fw-grid)" />
-          <rect x="16" y="16" width="1108" height="568" rx="14" fill="none" stroke="rgba(180,83,9,0.18)" strokeWidth="1" />
+          <rect x="16" y="16" width="1108" height="568" rx="14" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
 
           {[[28, 28], [1112, 28], [28, 572], [1112, 572]].map(([x, y], i) => (
             <g key={i} stroke={AMBER} strokeWidth="1.5" opacity="0.4" strokeLinecap="round">
@@ -213,16 +239,24 @@ export function AgentWorkflow() {
             </g>
           ))}
 
-          {/* traces + arrowheads */}
-          {EDGES.map((e) => {
+          {/* traces + flowing water-drop pulse + arrowheads */}
+          {EDGES.map((e, i) => {
             const on = e.from === active || e.to === active;
             const col = on ? AMBER_HI : AMBER;
+            const dur = on ? 1.5 : 2.2 + (i % 3) * 0.35;
             return (
               <g key={e.from + e.to}>
                 <path d={e.d} fill="none" stroke={on ? AMBER : "rgba(180,83,9,0.30)"} strokeWidth={on ? 2 : 1.4} strokeLinejoin="round" />
-                <path d={e.d} fill="none" className={on ? "animate-flow-fast" : "animate-flow"}
-                  style={{ strokeDasharray: "0.5 13" }} strokeLinecap="round"
-                  stroke={on ? AMBER_HI : "rgba(254,243,199,0.30)"} strokeWidth={on ? 4 : 3} />
+                {!reduceMotion && (
+                  <g opacity={on ? 1 : 0.85}>
+                    {/* sleek comet: round head leads (+x), long tail fades out via gradient.
+                        A blurred copy underneath gives a soft, silky neon trail. */}
+                    <path d="M 0 -1.7 A 1.7 1.7 0 1 1 0 1.7 L -30 0 Z" fill={`url(#fw-pulse-${i % PULSE_COLORS.length})`} filter="url(#fw-pulse-soft)" opacity="0.6" />
+                    <path d="M 0 -1.7 A 1.7 1.7 0 1 1 0 1.7 L -28 0 Z" fill={`url(#fw-pulse-${i % PULSE_COLORS.length})`} />
+                    <circle r="0.9" fill="#ffffff" opacity="0.55" />
+                    <animateMotion dur={`${dur}s`} repeatCount="indefinite" calcMode="linear" rotate="auto" path={e.d} />
+                  </g>
+                )}
                 {arrowHead(e.end, e.dir, on ? col : "rgba(180,83,9,0.55)")}
               </g>
             );
@@ -241,7 +275,7 @@ export function AgentWorkflow() {
               <g key={"v" + e.from + e.to}>
                 <rect x={e.vx - w / 2} y={e.vy - 9} width={w} height="18" rx="4" fill={BOARD} stroke={on ? AMBER : "rgba(180,83,9,0.35)"} strokeWidth="1" />
                 <text x={e.vx} y={e.vy + 3.5} textAnchor="middle" fontSize="10.5" fontWeight="600"
-                  letterSpacing="1" fill={on ? GOLD : "#a7a4a0"}
+                  letterSpacing="1" fill={on ? "#ffffff" : "rgba(255,255,255,0.78)"}
                   style={{ fontFamily: "var(--font-ibm-plex-mono), monospace" }}>
                   {e.verb}
                 </text>
@@ -282,12 +316,12 @@ export function AgentWorkflow() {
                   size={isDie ? 32 : 26} color={on ? GOLD : isDie ? "#e7c9a0" : "#a7a4a0"} />
 
                 {isDie ? (
-                  <text x={node.cx} y={node.cy + 30} textAnchor="middle" fontSize="14" fontWeight="700" letterSpacing="0.5" fill={on ? GOLD : "#ededec"}>
+                  <text x={node.cx} y={node.cy + 30} textAnchor="middle" fontSize="14" fontWeight="700" letterSpacing="0.5" fill={on ? "#ffffff" : "rgba(255,255,255,0.9)"}>
                     {node.label}
                   </text>
                 ) : (
                   <text x={node.cx} y={node.labelPos === "above" ? node.cy - half - 14 : node.cy + half + 22}
-                    textAnchor="middle" fontSize="16" fontWeight={on ? 600 : 400} fill={on ? GOLD : "rgba(255,255,255,0.5)"}>
+                    textAnchor="middle" fontSize="16" fontWeight={on ? 600 : 400} fill={on ? "#ffffff" : "rgba(255,255,255,0.82)"}>
                     {node.label}
                   </text>
                 )}

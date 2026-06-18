@@ -1,10 +1,11 @@
 import { steps } from "@/lib/content";
 import { Section, SectionHeader } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
+import { GlassPanel } from "./ui/GlassPanel";
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" className="bg-surface/40">
+    <Section id="how-it-works">
       <SectionHeader
         eyebrow="How it works"
         title="From plain English to done."
@@ -13,21 +14,16 @@ export function HowItWorks() {
 
       <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
         {steps.map((step, i) => (
-          <Reveal
-            key={step.number}
-            delay={i * 0.1}
-            as="div"
-            className="relative flex flex-col gap-4 rounded-md border border-border bg-surface p-7 shadow-soft"
-          >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-accent bg-elevated font-mono text-lg font-semibold text-accent-text">
-              {step.number}
-            </span>
-            <h3 className="text-xl font-semibold text-text-primary">
-              {step.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-text-tertiary">
-              {step.description}
-            </p>
+          <Reveal key={step.number} delay={i * 0.1} as="div" className="h-full">
+            <GlassPanel className="h-full">
+              <div className="flex h-full flex-col gap-4 p-7">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-accent bg-black/[0.05] font-mono text-lg font-semibold text-accent dark:bg-white/[0.06] dark:text-accent-text">
+                  {step.number}
+                </span>
+                <h3 className="text-xl font-semibold text-text-primary">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-text-tertiary">{step.description}</p>
+              </div>
+            </GlassPanel>
           </Reveal>
         ))}
       </div>

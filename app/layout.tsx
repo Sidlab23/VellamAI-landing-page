@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Poppins, IBM_Plex_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-poppins",
   display: "swap",
 });
@@ -34,11 +35,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${poppins.variable} ${ibmPlexMono.variable} ${libreBaskerville.variable} font-sans`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {/* Themed full-page backdrop (Dark Horizon Glow / light variant) */}
+          <div aria-hidden className="bg-horizon fixed inset-0 -z-10" />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

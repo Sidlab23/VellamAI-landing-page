@@ -3,14 +3,57 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme (default) */
+  :root {
+    --c-bg: 245 244 242;
+    --c-surface: 255 255 255;
+    --c-elevated: 237 237 236;
+    --c-border: 224 222 219;
+    --c-primary: 185 28 28;
+    --c-primary-hover: 239 68 68;
+    --c-accent: 180 83 9;
+    --c-accent-text: 146 64 14;
+    --c-text-primary: 28 25 23;
+    --c-text-secondary: 68 64 60;
+    --c-text-tertiary: 87 83 78;
+    --c-text-muted: 120 113 108;
+    --horizon: radial-gradient(125% 125% at 50% 90%, #ffffff 40%, #dfe3ea 100%);
+  }
+
+  /* Dark theme */
+  .dark {
+    --c-bg: 28 25 23;
+    --c-surface: 41 37 36;
+    --c-elevated: 68 64 60;
+    --c-border: 68 64 60;
+    --c-primary: 185 28 28;
+    --c-primary-hover: 239 68 68;
+    --c-accent: 180 83 9;
+    --c-accent-text: 254 243 199;
+    --c-text-primary: 255 255 255;
+    --c-text-secondary: 237 237 236;
+    --c-text-tertiary: 207 205 202;
+    --c-text-muted: 167 164 160;
+    --horizon: radial-gradient(125% 125% at 50% 90%, #000000 40%, #0d1a36 100%);
+  }
+
   html {
     scroll-behavior: smooth;
-    /* Offset anchor targets so the sticky nav doesn't cover headings */
-    scroll-padding-top: 5rem;
+    /* Single source of anchor offset: clears the slim nav (h-14) with a little
+       breathing room. Sections must NOT also set scroll-mt or it double-offsets. */
+    scroll-padding-top: 4.5rem;
   }
 
   body {
     @apply bg-bg text-text-secondary font-sans antialiased;
+    /* Prevent the scaled/tilted panel from creating a horizontal scrollbar
+       (which also let the page shift sideways and threw off centering). */
+    overflow-x: hidden;
+  }
+
+  /* Themed full-page backdrop (the "Dark Horizon Glow", light variant in light mode). */
+  .bg-horizon {
+    background: var(--horizon);
   }
 
   ::selection {

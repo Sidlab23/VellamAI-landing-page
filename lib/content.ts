@@ -11,7 +11,9 @@ export const nav = {
   links: [
     { label: "Features", href: "#features" },
     { label: "How it works", href: "#how-it-works" },
+    { label: "Internals", href: "#architecture" },
     { label: "Use cases", href: "#use-cases" },
+    { label: "Security", href: "#security" },
   ],
   cta: { label: "Download", href: DOWNLOAD_URL },
 };
@@ -93,6 +95,12 @@ export const features: Feature[] = [
       "Describe what you want in plain English. The agent figures out the steps and executes them.",
     icon: "target",
   },
+  {
+    title: "Encrypted & local",
+    description:
+      "Credentials, sessions, and task history are encrypted at rest and stay on your own machine — never uploaded to a server.",
+    icon: "lock",
+  },
 ];
 
 export interface Step {
@@ -151,6 +159,69 @@ export const useCases: UseCase[] = [
   },
 ];
 
+export interface SecurityGroup {
+  title: string;
+  icon: IconName;
+  points: string[];
+}
+
+export const security: SecurityGroup[] = [
+  {
+    title: "Encrypted vault at rest",
+    icon: "lock",
+    points: [
+      "A DPAPI-encrypted vault binds every login, API key, and profile to your OS user and machine.",
+      "It's the same mechanism Chrome and Edge use — no master password to type each session.",
+      "On non-Windows systems a Fernet (AES-128-CBC + HMAC) vault is the fallback.",
+    ],
+  },
+  {
+    title: "Secrets in memory only",
+    icon: "shield",
+    points: [
+      "Decrypted secrets exist only in memory while a request runs — never written to disk.",
+      "The model never sees real secrets; they're passed as placeholders like amazon_password.",
+      "The browser fills the real value at typing time and redacts it from the model's history.",
+    ],
+  },
+  {
+    title: "Scoped & write-only",
+    icon: "tag",
+    points: [
+      "Every credential is domain-scoped — only offered on its own matching site.",
+      "That scoping is the recommended defense against prompt-injection exfiltration.",
+      "A write-only API returns only has_password / has_value flags, never the secret itself.",
+    ],
+  },
+  {
+    title: "Keys & network",
+    icon: "activity",
+    points: [
+      "Provider API keys stay server-side, resolved from the vault and proxied over HTTPS.",
+      "Local-first: with local Ollama your site passwords never leave the machine.",
+      "The backend binds to localhost (127.0.0.1) and isn't exposed to the network.",
+    ],
+  },
+  {
+    title: "Human-in-the-loop",
+    icon: "check",
+    points: [
+      "Confirm before ordering — explicit Yes/No with the exact item and total before any payment.",
+      "OTP and 2FA codes are never guessed — the agent pauses, asks you, and uses it once.",
+      "Missing logins are requested mid-run and saved encrypted — accounts are never invented.",
+    ],
+  },
+  {
+    title: "Repo hygiene",
+    icon: "database",
+    points: [
+      "vault.enc, the Fernet key, *.db, and .env are all kept out of version control.",
+      "No secrets are hardcoded, placed in .env, or printed to logs.",
+      "Credentials live only in the encrypted vault — nowhere else in the codebase.",
+    ],
+  },
+];
+
 export const finalCta = {
   heading: "Stop describing the web. Start using it.",
   subheading:
@@ -200,4 +271,6 @@ export type IconName =
   | "search"
   | "tag"
   | "form"
-  | "database";
+  | "database"
+  | "lock"
+  | "check";

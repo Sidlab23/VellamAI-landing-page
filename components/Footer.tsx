@@ -3,12 +3,12 @@ import { footer } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-bg">
+    <footer className="border-t border-border">
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-2 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <span className="text-lg font-bold tracking-tight text-text-primary">
-              Flow<span className="text-primary">Wise</span>AI
+              FlowWiseAI
             </span>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
               {footer.tagline}

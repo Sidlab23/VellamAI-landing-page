@@ -1,6 +1,7 @@
 import { hero } from "@/lib/content";
 import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
+import { TextReveal } from "./ui/TextReveal";
 
 export function Hero() {
   return (
@@ -14,9 +15,15 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-text-primary sm:text-6xl">
-            {hero.headline}
-          </h1>
+          <TextReveal
+            as="h1"
+            text={hero.headline}
+            className="mt-6 block text-4xl font-extrabold tracking-tight text-text-primary sm:text-6xl"
+            revealGradient="linear-gradient(180deg, #ff6b6b 0%, #b30000 100%)"
+            lineHeight={1.4}
+            staggerDelay={16}
+            duration={350}
+          />
         </Reveal>
 
         <Reveal delay={0.16}>
