@@ -19,14 +19,13 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Autonomous browser agent",
   headline: "Your AI agent that actually uses the web.",
   accentLine: "It doesn't just chat — it browses, clicks, and gets things done.",
   subheadline:
     "Give FlowWiseAI a goal in plain English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
   primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
-  modelTags: ["Local via Ollama", "Cloud via Grok (xAI)"],
+  modelTags: ["Local via Ollama", "Cloud via Grok (xAI)", "Cloud via OpenAI"],
 };
 
 // Animated mock-terminal script. `type` drives the color of each line.
@@ -68,7 +67,7 @@ export const features: Feature[] = [
   {
     title: "Real browser control",
     description:
-      "Navigates, clicks, types, and extracts from live websites — not just a chat box pretending to act.",
+      "Navigates, clicks, types, and extracts from live websites, not just a chat box pretending to act.",
     icon: "browser",
   },
   {
@@ -98,7 +97,7 @@ export const features: Feature[] = [
   {
     title: "Encrypted & local",
     description:
-      "Credentials, sessions, and task history are encrypted at rest and stay on your own machine — never uploaded to a server.",
+      "Credentials, sessions, and task history are encrypted at rest and stay on your own machine, never uploaded to a server.",
     icon: "lock",
   },
 ];
@@ -114,7 +113,7 @@ export const steps: Step[] = [
     number: "01",
     title: "Give it a goal",
     description:
-      "Type what you want done in plain English — research a topic, compare prices, fill a form, or pull structured data.",
+      "Type what you want done in plain English: research a topic, compare prices, fill a form, or pull structured data.",
   },
   {
     number: "02",
@@ -154,7 +153,7 @@ export const useCases: UseCase[] = [
   },
   {
     title: "Structured data extraction",
-    description: "Pull clean, structured records from messy pages — ready to export.",
+    description: "Pull clean, structured records from messy pages, ready to export.",
     icon: "database",
   },
 ];
@@ -171,25 +170,22 @@ export const security: SecurityGroup[] = [
     icon: "lock",
     points: [
       "A DPAPI-encrypted vault binds every login, API key, and profile to your OS user and machine.",
-      "It's the same mechanism Chrome and Edge use — no master password to type each session.",
-      "On non-Windows systems a Fernet (AES-128-CBC + HMAC) vault is the fallback.",
+      "It's the same mechanism Chrome and Edge use, with no master password to type each session.",
     ],
   },
   {
     title: "Secrets in memory only",
     icon: "shield",
     points: [
-      "Decrypted secrets exist only in memory while a request runs — never written to disk.",
-      "The model never sees real secrets; they're passed as placeholders like amazon_password.",
-      "The browser fills the real value at typing time and redacts it from the model's history.",
+      "Decrypted secrets exist only in memory while a request runs, never written to disk.",
+      "The model only sees placeholders like amazon_password; the browser fills the real value at typing time.",
     ],
   },
   {
     title: "Scoped & write-only",
     icon: "tag",
     points: [
-      "Every credential is domain-scoped — only offered on its own matching site.",
-      "That scoping is the recommended defense against prompt-injection exfiltration.",
+      "Every credential is domain-scoped, only offered on its own matching site.",
       "A write-only API returns only has_password / has_value flags, never the secret itself.",
     ],
   },
@@ -198,7 +194,6 @@ export const security: SecurityGroup[] = [
     icon: "activity",
     points: [
       "Provider API keys stay server-side, resolved from the vault and proxied over HTTPS.",
-      "Local-first: with local Ollama your site passwords never leave the machine.",
       "The backend binds to localhost (127.0.0.1) and isn't exposed to the network.",
     ],
   },
@@ -206,9 +201,8 @@ export const security: SecurityGroup[] = [
     title: "Human-in-the-loop",
     icon: "check",
     points: [
-      "Confirm before ordering — explicit Yes/No with the exact item and total before any payment.",
-      "OTP and 2FA codes are never guessed — the agent pauses, asks you, and uses it once.",
-      "Missing logins are requested mid-run and saved encrypted — accounts are never invented.",
+      "Confirm before ordering, with the exact item and total shown before any payment.",
+      "OTP and 2FA codes are never guessed; the agent pauses and asks you.",
     ],
   },
   {
@@ -216,8 +210,7 @@ export const security: SecurityGroup[] = [
     icon: "database",
     points: [
       "vault.enc, the Fernet key, *.db, and .env are all kept out of version control.",
-      "No secrets are hardcoded, placed in .env, or printed to logs.",
-      "Credentials live only in the encrypted vault — nowhere else in the codebase.",
+      "No secrets are hardcoded or printed to logs; credentials live only in the encrypted vault.",
     ],
   },
 ];
@@ -253,9 +246,9 @@ export const footer = {
     {
       heading: "Legal",
       links: [
-        { label: "Privacy", href: "#" },
-        { label: "Terms", href: "#" },
-        { label: "Security", href: "#" },
+        { label: "Privacy", href: "/privacy" },
+        { label: "Terms", href: "/terms" },
+        { label: "Security", href: "/security" },
       ],
     },
   ],

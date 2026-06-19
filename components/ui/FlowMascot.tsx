@@ -80,11 +80,7 @@ function eye(ox: number, oy: number, side: "left" | "right", state: string) {
   return r;
 }
 
-const GREETINGS = [
-  "Hi, I'm FlowWise",
-  "Beep boop — ready when you are.",
-  "Let's automate something.",
-];
+const GREETINGS = ["Hi, I'm FlowWise"];
 
 export function FlowMascot({ size = 64 }: { size?: number }) {
   const [bubble, setBubble] = useState<string | null>(null);

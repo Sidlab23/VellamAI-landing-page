@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef, type ReactNode } from "react";
 
 // The elaborate white-inset glass rim only reads on a dark surface, so it's
 // applied dark-only. In light mode the panel uses a clean frosted card look.
@@ -10,6 +12,15 @@ const GLASS_RIM_DARK =
  * Liquid-glass panel. Uses a cheap, GPU-accelerated `backdrop-blur` for the
  * frost (smooth while scrolling) plus the glass rim in dark mode. Light mode
  * is a clean frosted card.
+ *
+ * Interactive touches (all hover-driven, all neutralised by the global
+ * `prefers-reduced-motion` transition reset):
+ *  - the card lifts on hover,
+ *  - a red spotlight tracks the cursor across its surface,
+ *  - a red gradient ring lights up the card edge and blooms a soft glow.
+ *
+ * The frosted card keeps `overflow-hidden` (to clip the spotlight + blur), so
+ * the outward glow lives on a non-clipping outer wrapper around it.
  */
 export function GlassPanel({
   className = "",
@@ -18,11 +29,54 @@ export function GlassPanel({
   className?: string;
   children: ReactNode;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+  };
+
   return (
     <div
-      className={`group relative overflow-hidden rounded-md border border-black/10 bg-black/[0.04] shadow-soft backdrop-blur-md transition-colors hover:border-black/20 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20 ${GLASS_RIM_DARK} ${className}`}
+      ref={ref}
+      onMouseMove={handleMove}
+      className={`group relative z-0 rounded-md transition-transform duration-300 ease-out hover:z-10 hover:-translate-y-1 ${className}`}
     >
-      <div className="relative z-10 h-full">{children}</div>
+      {/* frosted card (clips the spotlight + backdrop blur) */}
+      <div
+        className={`relative h-full overflow-hidden rounded-md border border-black/10 bg-black/[0.04] shadow-soft backdrop-blur-md transition-colors duration-300 group-hover:border-black/20 dark:border-white/10 dark:bg-white/[0.03] dark:group-hover:border-white/20 ${GLASS_RIM_DARK}`}
+      >
+        {/* cursor-following spotlight — fades in on hover, follows the pointer */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(239,68,68,0.22), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 h-full">{children}</div>
+      </div>
+
+      {/* red gradient border-glow ring — lights up the edge + blooms on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 rounded-md opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          padding: "1.5px",
+          background: "linear-gradient(135deg, #f87171, #b91c1c 45%, #ef4444)",
+          WebkitMask:
+            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "xor",
+          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          maskComposite: "exclude",
+          boxShadow:
+            "0 0 26px 2px rgba(239,68,68,0.5), 0 0 10px rgba(248,113,113,0.55)",
+        }}
+      />
     </div>
   );
 }

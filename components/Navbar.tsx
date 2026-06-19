@@ -26,7 +26,7 @@ export function Navbar() {
         {/* Left: agent name + mascot (mascot on the right so its bubble clears the name) */}
         <div className="flex items-center gap-2">
           <Link
-            href="#top"
+            href="/"
             className="text-xl font-bold tracking-tight text-text-primary"
           >
             FlowWiseAI

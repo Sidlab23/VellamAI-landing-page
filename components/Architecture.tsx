@@ -7,9 +7,6 @@ export function Architecture() {
       <ContainerScroll
         titleComponent={
           <div className="flex flex-col items-center gap-4">
-            <span className="inline-flex w-fit items-center rounded-md border border-border bg-surface px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent-text">
-              Under the hood
-            </span>
             <h2 className="text-2xl font-bold leading-tight text-text-primary sm:text-3xl">
               See how the agent thinks.
             </h2>

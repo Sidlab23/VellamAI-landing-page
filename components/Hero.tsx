@@ -1,19 +1,44 @@
+"use client";
+
+import type { Application } from "@splinetool/runtime";
 import { hero } from "@/lib/content";
 import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
 import { TextReveal } from "./ui/TextReveal";
+import { SplineScene } from "./ui/SplineScene";
+
+// Public Spline scene (interactive robot that follows the cursor). Swap this
+// URL for your own scene from spline.design → Export → "Code (Web)".
+const ROBOT_SCENE_URL =
+  "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
+
+// The robot's materials are baked into the remote scene, but the Spline runtime
+// lets us recolour individual objects. Turn the body parts red while leaving the
+// head/face (and lights/ground) untouched. Every object name is logged once so
+// the keep-original list can be tightened to this exact scene if the heuristic
+// misses (e.g. the body uses a generic name, or part of the face turns red).
+function tintRobotBody(spline: Application) {
+  const objects = spline.getAllObjects();
+  // eslint-disable-next-line no-console
+  console.log("[Spline objects]", objects.map((o) => o.name));
+  const KEEP_ORIGINAL =
+    /head|face|eye|visor|lens|screen|glass|mouth|ear|cam|light|spot|sun|floor|ground|plane|platform|shadow|back(drop|ground)|env/i;
+  const BLOOD_RED = "#7f1212";
+  objects.forEach((o) => {
+    if (o.name && !KEEP_ORIGINAL.test(o.name)) {
+      try {
+        o.color = BLOOD_RED;
+      } catch {
+        /* object has no colourable material — skip it */
+      }
+    }
+  });
+}
 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
       <div className="mx-auto w-full max-w-4xl px-5 text-center sm:px-8">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-accent-text">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {hero.eyebrow}
-          </span>
-        </Reveal>
-
         <Reveal delay={0.08}>
           <TextReveal
             as="h1"
@@ -62,6 +87,25 @@ export function Hero() {
                 {tag}
               </span>
             ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.48}>
+          <div className="relative mt-10 h-[480px] w-full overflow-hidden rounded-xl sm:h-[620px]">
+            {/* Per-object recolour via the Spline runtime (see tintRobotBody):
+                the body turns red, the head/face keep their original colour. */}
+            <SplineScene
+              scene={ROBOT_SCENE_URL}
+              className="h-full w-full"
+              onLoad={tintRobotBody}
+            />
+            {/* Mask only the bottom-right corner, where the baked-in "Built with
+                Spline" watermark sits, so the robot's legs (centre-bottom) stay
+                visible. Colour tracks the page backdrop (--horizon). */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 right-0 h-20 w-56 bg-gradient-to-tl from-[var(--horizon)] via-[var(--horizon)] to-transparent"
+            />
           </div>
         </Reveal>
       </div>

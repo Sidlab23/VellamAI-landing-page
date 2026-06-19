@@ -16,14 +16,12 @@ export function Section({ id, children, className = "" }: SectionProps) {
 }
 
 interface SectionHeaderProps {
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "left" | "center";
 }
 
 export function SectionHeader({
-  eyebrow,
   title,
   subtitle,
   align = "center",
@@ -33,11 +31,6 @@ export function SectionHeader({
 
   return (
     <Reveal className={`flex flex-col gap-4 ${alignment} max-w-2xl`}>
-      {eyebrow && (
-        <span className="inline-flex w-fit items-center rounded-md border border-border bg-surface px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent-text">
-          {eyebrow}
-        </span>
-      )}
       <h2 className="text-3xl font-bold leading-tight text-text-primary sm:text-4xl">
         {title}
       </h2>
