@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-2 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <span className="text-lg font-bold tracking-tight text-text-primary">
-              FlowWiseAI
+              VellamAI
             </span>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
               {footer.tagline}

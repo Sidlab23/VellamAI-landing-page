@@ -1,10 +1,10 @@
-# FlowWiseAI — Landing Page
+# VellamAI — Landing Page
 
-Marketing landing page for **FlowWiseAI**, an autonomous AI agent that drives a real
+Marketing landing page for **VellamAI**, an autonomous AI agent that drives a real
 web browser on your behalf. The page's CTAs are a **Download** button that links to the
 desktop app's `.exe` (built and published from a separate repo).
 
-> The desktop app itself lives in its own repo (`FlowWiseAI-Desktop`). This repo is
+> The desktop app itself lives in its own repo (`VellamAI-Desktop`). This repo is
 > **only the marketing site**.
 
 ## Stack
@@ -21,7 +21,7 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Or double-click **`Run FlowWiseAI.bat`**.
+Or double-click **`Run VellamAI.bat`**.
 
 ```bash
 npm run build        # static export to out/  (deploy anywhere: Vercel, Netlify, Pages…)
@@ -34,7 +34,7 @@ The "Download" CTAs point at `DOWNLOAD_URL` in [lib/content.ts](lib/content.ts).
 **placeholder** right now:
 
 ```
-https://github.com/your-username/FlowWiseAI-Desktop/releases/latest/download/FlowWiseAI-Setup.exe
+https://github.com/your-username/VellamAI-Desktop/releases/latest/download/VellamAI-Setup.exe
 ```
 
 Swap it for the real GitHub Releases asset URL once the desktop app's first release is

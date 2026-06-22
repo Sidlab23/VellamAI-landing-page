@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title FlowWiseAI Landing Page
+title VellamAI Landing Page
 cd /d "%~dp0"
 
 echo ==================================================
-echo    FlowWiseAI Landing Page - Dev Server
+echo    VellamAI Landing Page - Dev Server
 echo ==================================================
 echo.
 

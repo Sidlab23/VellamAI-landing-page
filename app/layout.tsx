@@ -26,9 +26,9 @@ const libreBaskerville = Libre_Baskerville({
 });
 
 export const metadata: Metadata = {
-  title: "FlowWiseAI — Your Autonomous browsing agent",
+  title: "VellamAI — Your Autonomous browsing agent",
   description:
-    "FlowWiseAI is an autonomous AI agent that drives a real web browser on your behalf. Give it a goal in plain English; it reasons step-by-step, navigates, clicks, types, and extracts data — pausing for your approval before anything sensitive.",
+    "VellamAI is an autonomous AI agent that drives a real web browser on your behalf. Give it a goal in plain English; it reasons step-by-step, navigates, clicks, types, and extracts data — pausing for your approval before anything sensitive.",
 };
 
 export default function RootLayout({

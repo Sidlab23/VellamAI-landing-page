@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Security — FlowWiseAI",
+  title: "Security — VellamAI",
   description:
-    "How FlowWiseAI protects your secrets, and how to report a security vulnerability.",
+    "How VellamAI protects your secrets, and how to report a security vulnerability.",
 };
 
 export default function SecurityPage() {
@@ -12,7 +12,7 @@ export default function SecurityPage() {
     <LegalPage
       title="Security Policy"
       updated="June 19, 2026"
-      intro="Security is built into FlowWiseAI at every layer. This page summarizes how we protect your data and how to responsibly report a vulnerability."
+      intro="Security is built into VellamAI at every layer. This page summarizes how we protect your data and how to responsibly report a vulnerability."
     >
       <h2>1. Encryption at rest</h2>
       <p>
@@ -58,7 +58,7 @@ export default function SecurityPage() {
       <h2>6. Reporting a vulnerability</h2>
       <p>
         We welcome reports from security researchers. Please email{" "}
-        <a href="mailto:security@flowwiseai.com">security@flowwiseai.com</a> with
+        <a href="mailto:security@vellamai.com">security@vellamai.com</a> with
         steps to reproduce and the affected version. We ask that you:
       </p>
       <ul>
@@ -77,7 +77,7 @@ export default function SecurityPage() {
 
       <h2>7. Scope</h2>
       <p>
-        In scope: the FlowWiseAI desktop application and this website.
+        In scope: the VellamAI desktop application and this website.
         Out of scope: vulnerabilities in third-party model providers or in the
         external websites the agent visits, which should be reported to those
         parties directly.

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 
-// FlowWise pixel mascot — self-contained inline SVG (no assets). A little red
+// Vellam pixel mascot — self-contained inline SVG (no assets). A little red
 // wizard with a brown triangular hat that bobs, blinks, and pops a speech
 // bubble when clicked.
 
@@ -80,7 +80,7 @@ function eye(ox: number, oy: number, side: "left" | "right", state: string) {
   return r;
 }
 
-const GREETINGS = ["Hi, I'm FlowWise"];
+const GREETINGS = ["Hi, I'm Vellam"];
 
 export function FlowMascot({ size = 64 }: { size?: number }) {
   const [bubble, setBubble] = useState<string | null>(null);
@@ -120,7 +120,7 @@ export function FlowMascot({ size = 64 }: { size?: number }) {
 
       <button
         onClick={handleClick}
-        aria-label="FlowWise mascot"
+        aria-label="Vellam mascot"
         style={{
           border: "none",
           background: "none",

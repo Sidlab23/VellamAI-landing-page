@@ -80,7 +80,7 @@ export function DemoTerminal() {
           <span className="h-3 w-3 rounded-full bg-accent" />
           <span className="h-3 w-3 rounded-full bg-text-muted" />
           <span className="ml-3 font-mono text-xs text-text-muted">
-            flowwise — agent session
+            vellam — agent session
           </span>
         </div>
         <div className="flex items-center gap-2">

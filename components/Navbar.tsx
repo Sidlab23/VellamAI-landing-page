@@ -29,7 +29,7 @@ export function Navbar() {
             href="/"
             className="text-xl font-bold tracking-tight text-text-primary"
           >
-            FlowWiseAI
+            VellamAI
           </Link>
           <FlowMascot size={34} />
         </div>

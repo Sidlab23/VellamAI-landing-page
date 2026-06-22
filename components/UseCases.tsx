@@ -9,7 +9,7 @@ export function UseCases() {
     <Section id="use-cases">
       <SectionHeader
         title="Point it at the tedious stuff."
-        subtitle="Anywhere you'd otherwise click through tabs by hand, FlowWiseAI can take the wheel."
+        subtitle="Anywhere you'd otherwise click through tabs by hand, VellamAI can take the wheel."
       />
 
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

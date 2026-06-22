@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — FlowWiseAI",
+  title: "Privacy Policy — VellamAI",
   description:
-    "How FlowWiseAI handles your data: local-first, encrypted on your own device, and never uploaded to our servers.",
+    "How VellamAI handles your data: local-first, encrypted on your own device, and never uploaded to our servers.",
 };
 
 export default function PrivacyPage() {
@@ -12,11 +12,11 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="June 19, 2026"
-      intro="FlowWiseAI is a local-first desktop application. It was built so that your goals, browsing activity, and credentials stay on your own machine. This policy explains what is processed locally, what leaves your device when you choose a cloud model, and what our website collects."
+      intro="VellamAI is a local-first desktop application. It was built so that your goals, browsing activity, and credentials stay on your own machine. This policy explains what is processed locally, what leaves your device when you choose a cloud model, and what our website collects."
     >
       <h2>1. Information processed on your device</h2>
       <p>
-        The FlowWiseAI desktop app stores the following <strong>locally</strong>,
+        The VellamAI desktop app stores the following <strong>locally</strong>,
         and does not transmit it to us:
       </p>
       <ul>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
       <h2>2. Information sent to model providers</h2>
       <p>
-        FlowWiseAI can run on a local model via Ollama, or on a cloud model such
+        VellamAI can run on a local model via Ollama, or on a cloud model such
         as Grok (xAI) or OpenAI. When you select a <strong>cloud</strong> model,
         the content of your prompts and the relevant page context required to
         complete the task are transmitted to that provider for inference. When
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
 
       <h2>8. Children</h2>
       <p>
-        FlowWiseAI is not directed to children under 16, and we do not knowingly
+        VellamAI is not directed to children under 16, and we do not knowingly
         collect their personal information.
       </p>
 
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
       <h2>10. Contact</h2>
       <p>
         Questions about privacy? Email{" "}
-        <a href="mailto:privacy@flowwiseai.com">privacy@flowwiseai.com</a>.
+        <a href="mailto:privacy@vellamai.com">privacy@vellamai.com</a>.
       </p>
     </LegalPage>
   );

@@ -1,13 +1,13 @@
-// Central content/data for the FlowWiseAI landing page.
+// Central content/data for the VellamAI landing page.
 // Edit copy here; components map over these arrays.
 
 // TODO: replace with the real GitHub Releases asset URL once the desktop app
-// (D:\FlowWiseAI-Desktop) is pushed and its first Release is published.
+// (D:\VellamAI-Desktop) is pushed and its first Release is published.
 export const DOWNLOAD_URL =
-  "https://github.com/your-username/FlowWiseAI-Desktop/releases/latest/download/FlowWiseAI-Setup.exe";
+  "https://github.com/your-username/VellamAI-Desktop/releases/latest/download/VellamAI-Setup.exe";
 
 export const nav = {
-  wordmark: "FlowWiseAI",
+  wordmark: "VellamAI",
   links: [
     { label: "Features", href: "#features" },
     { label: "How it works", href: "#how-it-works" },
@@ -22,7 +22,7 @@ export const hero = {
   headline: "Your AI agent that actually uses the web.",
   accentLine: "It doesn't just chat — it browses, clicks, and gets things done.",
   subheadline:
-    "Give FlowWiseAI a goal in plain English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
+    "Give VellamAI a goal in plain English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
   primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
   modelTags: ["Local via Ollama", "Cloud via Grok (xAI)", "Cloud via OpenAI"],
@@ -42,7 +42,7 @@ export interface TerminalLine {
 }
 
 export const terminalScript: TerminalLine[] = [
-  { type: "command", text: 'flowwise run "Find the cheapest 1TB NVMe SSD and add it to my cart"' },
+  { type: "command", text: 'vellam run "Find the cheapest 1TB NVMe SSD and add it to my cart"' },
   { type: "thought", text: "I should compare prices across major retailers before buying." },
   { type: "action", text: "navigate → newegg.com/p/1tb-nvme-ssd" },
   { type: "observation", text: "Page loaded. 24 matching SSDs found." },
@@ -218,13 +218,13 @@ export const security: SecurityGroup[] = [
 export const finalCta = {
   heading: "Stop describing the web. Start using it.",
   subheading:
-    "Point FlowWiseAI at a goal and watch it work — safely, transparently, and on your terms.",
+    "Point VellamAI at a goal and watch it work — safely, transparently, and on your terms.",
   primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
 };
 
 export const footer = {
-  wordmark: "FlowWiseAI",
+  wordmark: "VellamAI",
   tagline: "An autonomous AI agent that actually uses the web.",
   columns: [
     {

@@ -91,7 +91,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.48}>
-          <div className="relative mt-10 h-[480px] w-full overflow-hidden rounded-xl sm:h-[620px]">
+          <div className="relative mt-10 h-[600px] w-full overflow-hidden rounded-xl sm:h-[620px]">
             {/* Per-object recolour via the Spline runtime (see tintRobotBody):
                 the body turns red, the head/face keep their original colour. */}
             <SplineScene
