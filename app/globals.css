@@ -34,7 +34,8 @@
     --c-text-secondary: 237 237 236;
     --c-text-tertiary: 207 205 202;
     --c-text-muted: 167 164 160;
-    --horizon: #030514;
+    /* Static deep navy-blue page backdrop. */
+    --horizon: #0a142e;
   }
 
   html {

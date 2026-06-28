@@ -18,7 +18,7 @@ export default function TermsPage() {
       <p>
         VellamAI is an autonomous agent that drives a real web browser on your
         behalf to navigate, click, type, and extract data in pursuit of goals you
-        provide in plain English. It can run on local or cloud language models.
+        provide in English. It can run on local or cloud language models.
       </p>
 
       <h2>2. License</h2>

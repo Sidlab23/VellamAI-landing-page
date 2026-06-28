@@ -22,7 +22,7 @@ export const hero = {
   headline: "Your AI agent that actually uses the web.",
   accentLine: "It doesn't just chat — it browses, clicks, and gets things done.",
   subheadline:
-    "Give VellamAI a goal in plain English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
+    "Give VellamAI a goal in English. It reasons step-by-step, drives a real browser to navigate, click, type, and extract data — and pauses for your approval before anything sensitive.",
   primaryCta: { label: "Download for Windows", href: DOWNLOAD_URL },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
   modelTags: ["Local via Ollama", "Cloud via Grok (xAI)", "Cloud via OpenAI"],
@@ -91,7 +91,7 @@ export const features: Feature[] = [
   {
     title: "Goal-driven",
     description:
-      "Describe what you want in plain English. The agent figures out the steps and executes them.",
+      "Describe what you want in English. The agent figures out the steps and executes them.",
     icon: "target",
   },
   {
@@ -113,7 +113,7 @@ export const steps: Step[] = [
     number: "01",
     title: "Give it a goal",
     description:
-      "Type what you want done in plain English: research a topic, compare prices, fill a form, or pull structured data.",
+      "Type what you want done in English: research a topic, compare prices, fill a form, or pull structured data.",
   },
   {
     number: "02",

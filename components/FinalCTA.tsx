@@ -19,6 +19,7 @@ export function FinalCTA() {
             variant="primary"
             size="lg"
             withArrow
+            magnetic
             className="w-full sm:w-auto"
           >
             {finalCta.primaryCta.label}

@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         and does not transmit it to us:
       </p>
       <ul>
-        <li>The goals and instructions you type in plain English.</li>
+        <li>The goals and instructions you type in English.</li>
         <li>Task history, agent reasoning logs, and extracted results.</li>
         <li>
           Website logins, API keys, and profiles you save, held in an encrypted
@@ -81,19 +81,13 @@ export default function PrivacyPage() {
         contact us to exercise them.
       </p>
 
-      <h2>8. Children</h2>
-      <p>
-        VellamAI is not directed to children under 16, and we do not knowingly
-        collect their personal information.
-      </p>
-
-      <h2>9. Changes to this policy</h2>
+      <h2>8. Changes to this policy</h2>
       <p>
         We may update this policy from time to time. Material changes will be
         reflected by the &ldquo;Last updated&rdquo; date above.
       </p>
 
-      <h2>10. Contact</h2>
+      <h2>9. Contact</h2>
       <p>
         Questions about privacy? Email{" "}
         <a href="mailto:privacy@vellamai.com">privacy@vellamai.com</a>.

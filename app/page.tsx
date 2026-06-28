@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { LiveDemo } from "@/components/LiveDemo";
+import { Stats } from "@/components/Stats";
+import { ScrollStatement } from "@/components/ScrollStatement";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Architecture } from "@/components/Architecture";
@@ -16,6 +18,8 @@ export default function Home() {
       <main>
         <Hero />
         <LiveDemo />
+        <Stats />
+        <ScrollStatement />
         <Features />
         <HowItWorks />
         <Architecture />

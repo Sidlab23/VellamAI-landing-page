@@ -1,8 +1,8 @@
 import { features } from "@/lib/content";
 import { Section, SectionHeader } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
-import { Icon } from "./ui/Icon";
 import { GlassPanel } from "./ui/GlassPanel";
+import { FeatureVisual } from "./ui/FeatureVisual";
 
 export function Features() {
   return (
@@ -14,14 +14,17 @@ export function Features() {
 
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature, i) => (
-          <Reveal key={feature.title} delay={i * 0.07} as="div" className="h-full">
+          <Reveal key={feature.title} delay={i * 0.07} variant="scale" as="div" className="h-full">
             <GlassPanel className="h-full">
-              <div className="flex h-full flex-col gap-4 p-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-black/10 bg-black/[0.05] text-primary transition-transform duration-300 ease-out group-hover:scale-110 dark:border-white/10 dark:bg-white/[0.06]">
-                  <Icon name={feature.icon} className="h-5 w-5" />
-                </span>
-                <h3 className="text-lg font-semibold text-text-primary">{feature.title}</h3>
-                <p className="text-sm leading-relaxed text-text-tertiary">{feature.description}</p>
+              <div className="flex h-full flex-col">
+                {/* snappy SVG animation — brightens on card hover */}
+                <div className="border-b border-black/5 px-4 pt-4 dark:border-white/5">
+                  <FeatureVisual icon={feature.icon} />
+                </div>
+                <div className="flex flex-col gap-2 p-6">
+                  <h3 className="text-lg font-semibold text-text-primary">{feature.title}</h3>
+                  <p className="text-sm leading-relaxed text-text-tertiary">{feature.description}</p>
+                </div>
               </div>
             </GlassPanel>
           </Reveal>

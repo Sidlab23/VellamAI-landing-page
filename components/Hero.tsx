@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import type { Application } from "@splinetool/runtime";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { hero } from "@/lib/content";
 import { Button } from "./ui/Button";
 import { Reveal } from "./ui/Reveal";
@@ -36,9 +38,39 @@ function tintRobotBody(spline: Application) {
 }
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+
+  // Scroll progress across the hero: 0 at the top of the page, 1 once the hero
+  // has fully scrolled past the top of the viewport.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  // Copy drifts up gently and fades; the 3D robot travels further (deeper
+  // parallax) and scales in, so the two layers separate as you scroll.
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  // Stay fully visible through the first stretch, then fade gently — only
+  // near-gone by the time the copy is actually leaving the viewport.
+  const copyOpacity = useTransform(scrollYProgress, [0.35, 0.95], [1, 0]);
+  const sceneY = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const sceneOpacity = useTransform(scrollYProgress, [0.2, 0.95], [1, 0.55]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
+
+  const copyStyle = reduceMotion ? undefined : { y: copyY, opacity: copyOpacity };
+  const sceneStyle = reduceMotion
+    ? undefined
+    : { y: sceneY, scale: sceneScale, opacity: sceneOpacity };
+
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
-      <div className="mx-auto w-full max-w-4xl px-5 text-center sm:px-8">
+    <section
+      ref={ref}
+      id="top"
+      className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20"
+    >
+      <motion.div style={copyStyle} className="mx-auto w-full max-w-4xl px-5 text-center sm:px-8">
         <Reveal delay={0.08}>
           <TextReveal
             as="h1"
@@ -65,7 +97,7 @@ export function Hero() {
 
         <Reveal delay={0.32}>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={hero.primaryCta.href} variant="primary" size="lg" withArrow className="w-full sm:w-auto">
+            <Button href={hero.primaryCta.href} variant="primary" size="lg" withArrow magnetic className="w-full sm:w-auto">
               {hero.primaryCta.label}
             </Button>
             <Button href={hero.secondaryCta.href} variant="secondary" size="lg" className="w-full sm:w-auto">
@@ -89,7 +121,9 @@ export function Hero() {
             ))}
           </div>
         </Reveal>
+      </motion.div>
 
+      <motion.div style={sceneStyle} className="mx-auto w-full max-w-4xl px-5 sm:px-8">
         <Reveal delay={0.48}>
           <div className="relative mt-10 h-[600px] w-full overflow-hidden rounded-xl sm:h-[620px]">
             {/* Per-object recolour via the Spline runtime (see tintRobotBody):
@@ -108,7 +142,25 @@ export function Hero() {
             />
           </div>
         </Reveal>
-      </div>
+      </motion.div>
+
+      {/* Animated scroll hint — a "mouse" with a drifting dot, fading out as
+          soon as the user starts scrolling. */}
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden
+          style={{ opacity: hintOpacity }}
+          className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 sm:block"
+        >
+          <div className="flex h-9 w-5 items-start justify-center rounded-full border-2 border-text-muted/50 p-1.5">
+            <motion.span
+              animate={{ y: [0, 9, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="h-1.5 w-1 rounded-full bg-text-muted"
+            />
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }

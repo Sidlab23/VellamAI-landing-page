@@ -10,6 +10,7 @@ import { FlowMascot } from "./ui/FlowMascot";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
 
   // Lock body scroll while the mobile menu is open.
@@ -20,9 +21,27 @@ export function Navbar() {
     };
   }, [open]);
 
+  // Transparent over the hero; frost + condense once the user starts scrolling.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white dark:bg-black">
-      <nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "border-b border-border bg-white/80 backdrop-blur-md dark:bg-black/70"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <nav
+        className={`mx-auto flex w-full max-w-6xl items-center justify-between px-5 transition-all duration-300 sm:px-8 ${
+          scrolled ? "h-14" : "h-16"
+        }`}
+      >
         {/* Left: agent name + mascot (mascot on the right so its bubble clears the name) */}
         <div className="flex items-center gap-2">
           <Link
