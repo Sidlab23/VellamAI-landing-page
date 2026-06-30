@@ -1,10 +1,11 @@
 // Central content/data for the VellamAI landing page.
 // Edit copy here; components map over these arrays.
 
-// TODO: replace with the real GitHub Releases asset URL once the desktop app
-// (D:\VellamAI-Desktop) is pushed and its first Release is published.
+// Direct GitHub Releases asset for the Windows installer. `latest` always
+// resolves to the newest published release, so this URL survives version bumps
+// as long as each release keeps the same asset filename.
 export const DOWNLOAD_URL =
-  "https://github.com/your-username/VellamAI-Desktop/releases/latest/download/VellamAI-Setup.exe";
+  "https://github.com/Sidlab23/VellamAI/releases/latest/download/Vellam-Setup-0.1.0.exe";
 
 export const nav = {
   wordmark: "VellamAI",
