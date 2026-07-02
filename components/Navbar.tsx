@@ -11,6 +11,8 @@ import { FlowMascot } from "./ui/FlowMascot";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const [hovered, setHovered] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
 
   // Lock body scroll while the mobile menu is open.
@@ -28,6 +30,30 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Scroll-spy: track which section sits in the upper-middle band of the
+  // viewport so the nav can highlight it. Cleared when none (e.g. the hero).
+  useEffect(() => {
+    const sections = nav.links
+      .map((l) => document.getElementById(l.href.replace("#", "")))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (entry.isIntersecting) setActive(id);
+          else setActive((prev) => (prev === id ? "" : prev));
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  // The pill sits under the hovered link, falling back to the active section.
+  const lit = hovered ?? (active || null);
 
   return (
     <header
@@ -53,19 +79,64 @@ export function Navbar() {
           <FlowMascot size={34} />
         </div>
 
-        {/* Right: section links + download + theme toggle (far right) */}
-        <div className="flex items-center gap-3 md:gap-6">
-          <div className="hidden items-center gap-8 md:flex">
-            {nav.links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm text-text-tertiary transition-colors hover:text-text-primary"
-              >
-                {link.label}
-              </Link>
-            ))}
+        {/* Right: section links (gliding highlight) + download + theme toggle */}
+        <div className="flex items-center gap-3 md:gap-4">
+          <div
+            className="hidden items-center gap-1 md:flex"
+            onMouseLeave={() => setHovered(null)}
+          >
+            {nav.links.map((link) => {
+              const id = link.href.replace("#", "");
+              const isLit = lit === id;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={() => setHovered(id)}
+                  className={`relative isolate rounded-full px-3 py-1.5 text-sm transition-colors ${
+                    isLit
+                      ? "text-text-primary"
+                      : "text-text-tertiary hover:text-text-primary"
+                  }`}
+                >
+                  {isLit && (
+                    <motion.span
+                      aria-hidden
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-black/[0.06] dark:bg-white/[0.08]"
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                    />
+                  )}
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
+
+          {/* Compact download CTA slides into the bar once the hero's own CTAs
+              have scrolled away — the Apple local-nav "buy button" move. */}
+          <AnimatePresence>
+            {scrolled && (
+              <motion.a
+                key="nav-cta"
+                href={nav.cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.9 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="hidden h-8 items-center rounded-full bg-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-primary-hover md:inline-flex"
+              >
+                {nav.cta.label}
+              </motion.a>
+            )}
+          </AnimatePresence>
+
           <ThemeToggle />
 
           {/* Mobile menu toggle */}
@@ -102,6 +173,15 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href={nav.cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="mt-2 rounded-md bg-primary px-3 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                {nav.cta.label}
+              </a>
             </div>
           </motion.div>
         )}

@@ -34,7 +34,7 @@ export function SectionHeader({
     <div className={`flex flex-col gap-4 ${alignment} max-w-2xl`}>
       <AnimatedHeading
         text={title}
-        className="text-3xl font-bold leading-tight text-text-primary sm:text-4xl"
+        className="text-3xl font-bold leading-tight tracking-tight text-text-primary sm:text-4xl"
       />
       {subtitle && (
         <Reveal delay={0.15}>

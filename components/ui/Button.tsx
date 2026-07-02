@@ -24,7 +24,7 @@ interface ButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-200 focus-visible:outline-none";
+  "group inline-flex items-center justify-center gap-2 rounded-md font-medium transition duration-200 active:scale-[0.98] focus-visible:outline-none";
 
 const variants: Record<Variant, string> = {
   // Solid crimson fill, white text, darken to #ef4444 on hover. No gradient.
@@ -58,7 +58,12 @@ export function Button({
   const content = (
     <>
       {children}
-      {withArrow && <Icon name="arrowRight" className="h-4 w-4" />}
+      {withArrow && (
+        <Icon
+          name="arrowRight"
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      )}
     </>
   );
 

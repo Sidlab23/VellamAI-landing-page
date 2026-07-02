@@ -1,11 +1,12 @@
 // Central content/data for the VellamAI landing page.
 // Edit copy here; components map over these arrays.
 
-// Direct GitHub Releases asset for the Windows installer. `latest` always
-// resolves to the newest published release, so this URL survives version bumps
-// as long as each release keeps the same asset filename.
+// Direct GitHub Releases asset for the Windows installer. `latest` resolves to
+// the newest published release, and the filename is intentionally version-less,
+// so this URL keeps working across releases AS LONG AS every release's installer
+// asset is named exactly "Vellam-Setup.exe".
 export const DOWNLOAD_URL =
-  "https://github.com/Sidlab23/VellamAI/releases/latest/download/Vellam-Setup-0.1.0.exe";
+  "https://github.com/Sidlab23/VellamAI/releases/latest/download/Vellam-Setup.exe";
 
 export const nav = {
   wordmark: "VellamAI",

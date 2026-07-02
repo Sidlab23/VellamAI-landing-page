@@ -4,6 +4,7 @@ import { Reveal } from "./ui/Reveal";
 import { Icon } from "./ui/Icon";
 import { GlassPanel } from "./ui/GlassPanel";
 import { SecurityVault } from "./SecurityVault";
+import { CombinationLock } from "./ui/CombinationLock";
 
 export function Security() {
   return (
@@ -12,6 +13,28 @@ export function Security() {
         title="Your secrets stay yours."
         subtitle="Encrypted at rest, hidden from the model, scoped to each site, and gated behind your approval — security is built into every layer."
       />
+
+      {/* Interactive combination lock — dials start on 1-2-8 (AES-128) */}
+      <Reveal delay={0.1} className="mt-14 flex flex-col items-center gap-3">
+        <CombinationLock />
+        {/* hand-drawn style arrow pointing back up at the lock */}
+        <svg
+          aria-hidden
+          viewBox="0 0 60 64"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="mt-3 h-12 w-12 text-primary-hover"
+        >
+          <path d="M30 58 C 18 46, 42 32, 30 14" />
+          <path d="M21 22 30 10 37 21" />
+        </svg>
+        <p className="text-center font-serif text-base italic text-text-secondary sm:text-lg">
+          Spin all you like — this vault doesn&rsquo;t take combinations.
+        </p>
+      </Reveal>
 
       {/* Desktop: interactive radial vault diagram */}
       <Reveal className="mt-14 hidden md:block">
