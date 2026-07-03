@@ -44,7 +44,7 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works">
       <SectionHeader
-        title="From English to done."
+        title="From prompts to done."
         subtitle="Three steps. You set the goal and stay in control; the agent handles the busywork in a real browser."
       />
 
