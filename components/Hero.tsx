@@ -133,13 +133,6 @@ export function Hero() {
               className="h-full w-full"
               onLoad={tintRobotBody}
             />
-            {/* Mask only the bottom-right corner, where the baked-in "Built with
-                Spline" watermark sits, so the robot's legs (centre-bottom) stay
-                visible. Colour tracks the page backdrop (--horizon). */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute bottom-0 right-0 h-20 w-56 bg-gradient-to-tl from-[var(--horizon)] via-[var(--horizon)] to-transparent"
-            />
           </div>
         </Reveal>
       </motion.div>
